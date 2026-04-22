@@ -1,0 +1,35 @@
+[package]
+edition = "2024"
+license = "MIT"
+name = "rs-snake"
+version = "0.1.0"
+default-run = "rs-snake-gui"
+rust-version = "1.88"
+
+[dependencies]
+console = { version = "0.16", optional = true }
+fastrand = "2.3.0"
+fltk = { version = "1.5", optional = true, features = ["fltk-bundled"] }
+
+[[bin]]
+name = "rs-snake-cli"
+path = "src/bin/rs-snake-cli.rs"
+required-features = ["cli"]
+
+[[bin]]
+name = "rs-snake-gui"
+path = "src/bin/rs-snake-gui.rs"
+required-features = ["gui"]
+
+[features]
+cli = ["dep:console"]
+gui = ["dep:fltk"]
+default = ["gui"]
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "z"
+panic = "abort"
+strip = "symbols"
+debug = 0
